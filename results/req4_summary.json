@@ -1,0 +1,115 @@
+{
+  "T": 20000,
+  "phase_lengths": [
+    5000,
+    5000,
+    5000,
+    5000
+  ],
+  "n_trials": 10,
+  "rho": 0.22,
+  "budget": 4400.0,
+  "per_phase_fixed_rho_opt": [
+    0.6825505087443043,
+    0.5674548159034805,
+    0.646196494793157,
+    0.5977371518605319
+  ],
+  "mean_per_phase_opt_per_round": 0.6234847428253685,
+  "per_phase_total_utility": 12469.694856507369,
+  "joint_dynamic_opt": {
+    "total_utility": 12581.49531944117,
+    "mean_per_round_utility": 0.6290747659720585,
+    "phase_utilities": [
+      0.8562902726243652,
+      0.47260218136491583,
+      0.6966274215584634,
+      0.4907791883404896
+    ],
+    "phase_costs": [
+      0.3948865888082382,
+      0.10906204185344213,
+      0.26698932748487747,
+      0.10906204185344213
+    ]
+  },
+  "fixed_policy_opt_A_per_round": 0.44323250000000003,
+  "fixed_policy_opt_A_total_utility": 8864.650000000001,
+  "StationaryCombUCB": {
+    "final_pseudo_regret_mean": 3192.373784396693,
+    "final_pseudo_regret_std": 375.70801212728304,
+    "final_pseudo_regret_se": 118.80930534963777,
+    "final_realized_regret_mean": 3188.0798565058767,
+    "final_realized_regret_std": 390.4593301806372,
+    "final_realized_regret_se": 123.4740817034538,
+    "final_utility_mean": 9281.615000000083,
+    "final_utility_std": 390.45933018063727,
+    "final_utility_se": 123.47408170345382,
+    "final_cost_mean": 3622.5750000005755,
+    "final_cost_std": 307.24641922255097,
+    "depletion_round_mean": 20000.0
+  },
+  "SWCombUCB_fixed_rho": {
+    "final_pseudo_regret_mean": 2464.5698233018534,
+    "final_pseudo_regret_std": 67.00512073147068,
+    "final_pseudo_regret_se": 21.188879640601485,
+    "final_realized_regret_mean": 2461.519856506099,
+    "final_realized_regret_std": 49.15040818753825,
+    "final_realized_regret_se": 15.54272377996092,
+    "final_utility_mean": 10008.174999999861,
+    "final_utility_std": 49.15040818753825,
+    "final_utility_se": 15.54272377996092,
+    "final_cost_mean": 4398.66000000047,
+    "final_cost_std": 0.07348469227006173,
+    "depletion_round_mean": 17013.5
+  },
+  "SWCombUCB_paced": {
+    "final_pseudo_regret_mean": 1720.8304523522922,
+    "final_pseudo_regret_std": 51.050802780074115,
+    "final_pseudo_regret_se": 16.143681316509017,
+    "final_realized_regret_mean": 1723.6598565053996,
+    "final_realized_regret_std": 64.72707721655101,
+    "final_realized_regret_se": 20.468499028989292,
+    "final_utility_mean": 10746.03500000056,
+    "final_utility_std": 64.72707721655101,
+    "final_utility_se": 20.468499028989292,
+    "final_cost_mean": 4398.825000000457,
+    "final_cost_std": 0.3303407331821916,
+    "depletion_round_mean": 19872.3
+  },
+  "CUSUMCombUCB": {
+    "final_pseudo_regret_mean": 1679.8326088714025,
+    "final_pseudo_regret_std": 224.85178374937033,
+    "final_pseudo_regret_se": 71.10437725996452,
+    "final_realized_regret_mean": 1699.2698565051548,
+    "final_realized_regret_std": 240.48147771718638,
+    "final_realized_regret_se": 76.04692046693384,
+    "final_utility_mean": 10770.425000000803,
+    "final_utility_std": 240.48147771718635,
+    "final_utility_se": 76.04692046693383,
+    "final_cost_mean": 4301.1600000004,
+    "final_cost_std": 190.46591269820198,
+    "depletion_round_mean": 19267.3,
+    "avg_resets_per_trial": 44.2,
+    "false_alarms_phase0_per_trial": 2.8,
+    "shift_detection_rate": 1.0,
+    "mean_detection_delay_rounds": 15.333333333333334,
+    "median_detection_delay_rounds": 15.0
+  },
+  "PrimalDual_full_feedback": {
+    "final_pseudo_regret_mean": 4518.151768840224,
+    "final_pseudo_regret_std": 39.61596096492973,
+    "final_pseudo_regret_se": 12.527666834549981,
+    "final_realized_regret_mean": 4506.339856505709,
+    "final_realized_regret_std": 47.386561649915606,
+    "final_realized_regret_se": 14.984946529771976,
+    "final_utility_mean": 7963.355000000251,
+    "final_utility_std": 47.386561649915606,
+    "final_utility_se": 14.984946529771976,
+    "final_cost_mean": 3504.525000000694,
+    "final_cost_std": 27.284356781874802,
+    "depletion_round_mean": 20000.0,
+    "regret_vs_fixed_OPT_A": 901.2949999997509
+  },
+  "elapsed_sec": 596.8489284000825
+}

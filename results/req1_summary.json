@@ -1,0 +1,75 @@
+{
+  "T": 20000,
+  "n_trials": 15,
+  "tight": {
+    "regime": "Tight Budget",
+    "rho": 0.15,
+    "budget": 3000.0,
+    "opt_per_round_utility": 0.2055325414240931,
+    "opt_per_round_cost": 0.14999999999999997,
+    "opt_gamma": [
+      0.0,
+      0.0,
+      0.7316127890840534,
+      0.2683872109159466,
+      0.0,
+      0.0
+    ],
+    "UCB1NoBudget": {
+      "final_pseudo_regret_mean": 1399.807645356393,
+      "final_pseudo_regret_std": 23.68930582866771,
+      "final_pseudo_regret_se": 6.116552463842956,
+      "final_realized_regret_mean": 1406.760828481526,
+      "final_realized_regret_std": 13.454852903940125,
+      "final_realized_regret_se": 3.474028081508707,
+      "final_cost_mean": 2999.6099999997587,
+      "depletion_round_mean": 11267.066666666668
+    },
+    "BudgetedUCB": {
+      "final_pseudo_regret_mean": 297.5954237308853,
+      "final_pseudo_regret_std": 29.09069401027884,
+      "final_pseudo_regret_se": 7.511184895428386,
+      "final_realized_regret_mean": 297.6474951480055,
+      "final_realized_regret_std": 38.864403021568144,
+      "final_realized_regret_se": 10.034745710855109,
+      "final_cost_mean": 2999.5200000000377,
+      "depletion_round_mean": 18279.6
+    }
+  },
+  "loose": {
+    "regime": "Loose Budget",
+    "rho": 0.35,
+    "budget": 7000.0,
+    "opt_per_round_utility": 0.24360749999999995,
+    "opt_per_round_cost": 0.2740584375,
+    "opt_gamma": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "UCB1NoBudget": {
+      "final_pseudo_regret_mean": 38.58928875041723,
+      "final_pseudo_regret_std": 8.724568774624247,
+      "final_pseudo_regret_se": 2.2526739711307306,
+      "final_realized_regret_mean": 40.63333333333976,
+      "final_realized_regret_std": 31.02331739547804,
+      "final_realized_regret_se": 8.01018610778622,
+      "final_cost_mean": 5404.069999998814,
+      "depletion_round_mean": 20000.0
+    },
+    "BudgetedUCB": {
+      "final_pseudo_regret_mean": 38.3729647504207,
+      "final_pseudo_regret_std": 8.61104318568301,
+      "final_pseudo_regret_se": 2.2233617901082106,
+      "final_realized_regret_mean": 40.26333333334144,
+      "final_realized_regret_std": 31.025626325463186,
+      "final_realized_regret_se": 8.010782270944889,
+      "final_cost_mean": 5403.189999998813,
+      "depletion_round_mean": 20000.0
+    }
+  },
+  "elapsed_sec": 253.91850350005552
+}
