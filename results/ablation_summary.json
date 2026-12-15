@@ -1,0 +1,50 @@
+{
+  "sw_plain_bounds_fixed_rho": {
+    "regret_mean": 3126.561106666833,
+    "regret_se": 15.181591620259047,
+    "depletion_round_mean": 15671.3,
+    "spend_rate_vs_rho": 1.2758426956516353
+  },
+  "sw_plain_bounds_paced": {
+    "regret_mean": 2603.3416411928747,
+    "regret_se": 21.241556620713187,
+    "depletion_round_mean": 18667.6,
+    "spend_rate_vs_rho": 1.0710888968539487
+  },
+  "sw_monotone_fixed_rho": {
+    "regret_mean": 2464.5698233018534,
+    "regret_se": 21.188879640601485,
+    "depletion_round_mean": 17013.5,
+    "spend_rate_vs_rho": 1.175179069028197
+  },
+  "sw_monotone_paced": {
+    "regret_mean": 1720.8304523522922,
+    "regret_se": 16.143681316509017,
+    "depletion_round_mean": 19872.3,
+    "spend_rate_vs_rho": 1.0061572687062479
+  },
+  "pd_loose_cap_eta1": {
+    "regret_mean": 1445.8687700521193,
+    "regret_se": 4.752196228659742,
+    "depletion_round_mean": 20000.0,
+    "spend_rate_vs_rho": 0.973578409090988
+  },
+  "pd_loose_cap_eta4": {
+    "regret_mean": 493.14129658928385,
+    "regret_se": 4.821468140083062,
+    "depletion_round_mean": 19994.3,
+    "spend_rate_vs_rho": 0.9913939109010965
+  },
+  "pd_tight_cap_eta1": {
+    "regret_mean": 1113.222194652224,
+    "regret_se": 3.921330176693572,
+    "depletion_round_mean": 19992.1,
+    "spend_rate_vs_rho": 0.9896886542912745
+  },
+  "pd_tight_cap_eta4": {
+    "regret_mean": 366.4455884889492,
+    "regret_se": 8.042437927259437,
+    "depletion_round_mean": 19945.4,
+    "spend_rate_vs_rho": 1.0002853243902587
+  }
+}
