@@ -40,7 +40,7 @@ To avoid enumerating all superarms in full-feedback adversarial settings, `Prima
 - **Dual OGD** updates $\lambda_{t+1} = \Pi_{[0, \lambda_{\max}]}\!\big(\lambda_t - \eta_D(\rho - \mathbb{E}[c_t])\big)$ with the tight domain cap $\lambda_{\max} = \min\!\big(\frac{F_{\max}}{\rho},\, \max_{i, k>0}\frac{v_i - b_k}{b_k}\big) = 5.333$.
 
 ### 4. Non-Stationary Adaptation & Three-Baseline Diagnostics (Requirement 4)
-- **`SlidingWindowCombUCBAgent`**: $O(N)$ circular buffer of size $W=600$ with monotone bounds and optional adaptive $\rho_t$ pacing.
+- **`SlidingWindowCombUCBAgent`**: incremental circular buffer of size $W=600$ with monotone bounds and optional adaptive $\rho_t$ pacing.
 - **`CUSUMCombUCBAgent`**: $O(1)$ per-base-arm two-sided CUSUM detector ($M=50, \varepsilon=0.12, h=8.0$) paired with $\alpha=0.05$ uniform conflict-free exploration.
 - **Baselines**: Evaluated against the **Per-Phase Fixed-$\rho$ Clairvoyant**, the **Exact Joint Dynamic LP Clairvoyant** (global budget reallocation across phases), and the **Best Fixed Policy $\text{OPT}^A$**.
 
