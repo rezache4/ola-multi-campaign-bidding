@@ -11,6 +11,30 @@ from ..conflict_graph import ConflictGraph
 from .req2_comb_ucb import _build_init_schedule
 
 
+def _observed_outcomes(
+    bids: np.ndarray, bid_indices: np.ndarray, step_result: dict, full_feedback: bool
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return (observed, won) masks of shape (N, K) for one round.
+
+    Semi-bandit: only the submitted nonzero bid of each active campaign is observed.
+    Full feedback: m_t reveals the outcome of every nonzero bid of every campaign.
+    """
+    N, K = len(bid_indices), len(bids)
+    observed = np.zeros((N, K), dtype=bool)
+    won = np.zeros((N, K), dtype=float)
+    if full_feedback:
+        m_t = step_result["competing_bids"]
+        if m_t is None:
+            raise ValueError("full_feedback=True requires the environment to reveal m_t.")
+        observed[:, 1:] = True
+        won[:, 1:] = bids[None, 1:] >= np.asarray(m_t)[:, None]
+    else:
+        active = np.flatnonzero(np.asarray(bid_indices) > 0)
+        observed[active, bid_indices[active]] = True
+        won[active, bid_indices[active]] = step_result["won"][active]
+    return observed, won
+
+
 class SlidingWindowCombUCBAgent:
     """Budgeted Combinatorial-UCB with a sliding window of size W over semi-bandit feedback."""
 
@@ -25,6 +49,7 @@ class SlidingWindowCombUCBAgent:
         conf_scale: float = 0.5,
         lp_update_every: int = 20,
         adaptive_rho: bool = False,
+        full_feedback: bool = False,
         seed: int | None = None,
     ) -> None:
         self.valuations = np.asarray(valuations, dtype=float)
@@ -40,15 +65,16 @@ class SlidingWindowCombUCBAgent:
         self.conf_scale = float(conf_scale)
         self.lp_update_every = max(1, int(lp_update_every))
         self.adaptive_rho = bool(adaptive_rho)
+        self.full_feedback = bool(full_feedback)
         self.rng = np.random.default_rng(seed)
 
         self.alpha_g = self.conflict_graph.independence_number()
         self.max_round_cost = float(self.alpha_g * np.max(self.bids))
         self.lp_solver = CompactConflictGraphLP(self.conflict_graph, self.K)
 
-        # Circular buffer for O(N) incremental window updates
-        self._buf_bids = np.zeros((self.W, self.N), dtype=int)
-        self._buf_won = np.zeros((self.W, self.N), dtype=float)
+        # Circular buffer for incremental window updates
+        self._buf_obs = np.zeros((self.W, self.N, self.K), dtype=bool)
+        self._buf_won = np.zeros((self.W, self.N, self.K), dtype=float)
         self._buf_ptr = 0
         self._buf_filled = 0
 
@@ -118,24 +144,20 @@ class SlidingWindowCombUCBAgent:
         return self.lp_solver.sample_action(self._cached_y, self._cached_z, self.rng)
 
     def update(self, bid_indices: np.ndarray, step_result: dict) -> None:
-        won = step_result["won"]
+        observed, won = _observed_outcomes(
+            self.bids, bid_indices, step_result, self.full_feedback
+        )
 
         if self._buf_filled == self.W:
-            for i in range(self.N):
-                old_k = int(self._buf_bids[self._buf_ptr, i])
-                if old_k > 0:
-                    self.pull_counts[i, old_k] -= 1
-                    self.win_counts[i, old_k] -= self._buf_won[self._buf_ptr, i]
+            self.pull_counts -= self._buf_obs[self._buf_ptr]
+            self.win_counts -= self._buf_won[self._buf_ptr]
         else:
             self._buf_filled += 1
 
-        self._buf_bids[self._buf_ptr] = bid_indices
-        self._buf_won[self._buf_ptr] = won.astype(float)
-        for i in range(self.N):
-            new_k = int(bid_indices[i])
-            if new_k > 0:
-                self.pull_counts[i, new_k] += 1
-                self.win_counts[i, new_k] += float(won[i])
+        self._buf_obs[self._buf_ptr] = observed
+        self._buf_won[self._buf_ptr] = won
+        self.pull_counts += observed
+        self.win_counts += won
 
         self._buf_ptr = (self._buf_ptr + 1) % self.W
         self.remaining_budget -= float(step_result["total_cost"])
@@ -158,6 +180,8 @@ class CUSUMCombUCBAgent:
         alpha: float = 0.05,
         conf_scale: float = 0.5,
         lp_update_every: int = 20,
+        adaptive_rho: bool = False,
+        full_feedback: bool = False,
         seed: int | None = None,
     ) -> None:
         self.valuations = np.asarray(valuations, dtype=float)
@@ -175,6 +199,8 @@ class CUSUMCombUCBAgent:
         self.alpha = float(alpha)
         self.conf_scale = float(conf_scale)
         self.lp_update_every = max(1, int(lp_update_every))
+        self.adaptive_rho = bool(adaptive_rho)
+        self.full_feedback = bool(full_feedback)
         self.rng = np.random.default_rng(seed)
 
         self.alpha_g = self.conflict_graph.independence_number()
@@ -256,20 +282,25 @@ class CUSUMCombUCBAgent:
             or (self.t % self.lp_update_every == 0)
         ):
             f_ucb, c_lcb = self._compute_bounds()
+            target_rho = (
+                float(np.clip(self.remaining_budget / max(self.T - self.t, 1), 0.0, self.max_round_cost))
+                if self.adaptive_rho
+                else self.rho
+            )
             self._cached_y, self._cached_z, _, _ = self.lp_solver.solve(
-                f_ucb, c_lcb, self.rho
+                f_ucb, c_lcb, target_rho
             )
             self._force_lp_resolve = False
 
         return self.lp_solver.sample_action(self._cached_y, self._cached_z, self.rng)
 
     def update(self, bid_indices: np.ndarray, step_result: dict) -> None:
-        won = step_result["won"]
-        for i in range(self.N):
-            k = int(bid_indices[i])
-            if k <= 0:
-                continue
-            w = float(won[i])
+        observed, won = _observed_outcomes(
+            self.bids, bid_indices, step_result, self.full_feedback
+        )
+        for i, k in np.argwhere(observed):
+            i, k = int(i), int(k)
+            w = float(won[i, k])
             self.N_pulls[i, k] += 1
             self.win_sum[i, k] += w
             n_ik = self.N_pulls[i, k]

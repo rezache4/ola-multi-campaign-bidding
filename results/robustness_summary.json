@@ -1,0 +1,353 @@
+{
+  "T": 20000,
+  "base_seeds": {
+    "req1": 5100,
+    "req2": 5200,
+    "req3a": 5400,
+    "req3b": 5500,
+    "req3c": 5600,
+    "req4": 5700
+  },
+  "req4_benchmarks": {
+    "joint_dynamic": 12581.49531944117,
+    "per_phase": 12469.694856507369,
+    "best_fixed": 8875.455197673093
+  },
+  "cells": {
+    "req1": {
+      "no_budget": {
+        "conf_scale_0.5": {
+          "regret_mean": 1407.231768981394,
+          "regret_se": 6.864469478214004,
+          "utility_mean": 2706.2633333336707,
+          "utility_se": 5.679369031204848,
+          "cost_mean": 2999.5599999997594,
+          "depletion_round_mean": 11239.466666666667
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 1310.7252336063664,
+          "regret_se": 8.757110257829245,
+          "utility_mean": 2801.5300000003494,
+          "utility_se": 5.908748316409366,
+          "cost_mean": 2999.5499999997687,
+          "depletion_round_mean": 11939.666666666666
+        }
+      },
+      "budgeted": {
+        "conf_scale_0.5": {
+          "regret_mean": 286.6090101058819,
+          "regret_se": 6.103910042689123,
+          "utility_mean": 3831.6200000005215,
+          "utility_se": 7.50811087350929,
+          "cost_mean": 2999.490000000034,
+          "depletion_round_mean": 18359.866666666665
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 551.6521521060178,
+          "regret_se": 6.186296170335879,
+          "utility_mean": 3559.390000000461,
+          "utility_se": 7.571703463115405,
+          "cost_mean": 2999.550000000003,
+          "depletion_round_mean": 16940.2
+        }
+      }
+    },
+    "req2": {
+      "no_budget": {
+        "conf_scale_0.5": {
+          "regret_mean": 3289.670975520306,
+          "regret_se": 62.80850134246051,
+          "utility_mean": 3457.6399999999107,
+          "utility_se": 63.06092244805385,
+          "cost_mean": 4398.989999999698,
+          "depletion_round_mean": 9088.2
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 3140.4273294829427,
+          "regret_se": 37.24472195211409,
+          "utility_mean": 3603.194999999905,
+          "utility_se": 43.70278964207142,
+          "cost_mean": 4398.779999999757,
+          "depletion_round_mean": 10313.6
+        }
+      },
+      "fixed_rho": {
+        "conf_scale_0.5": {
+          "regret_mean": 1093.9718059206123,
+          "regret_se": 12.663421265721942,
+          "utility_mean": 5643.649999999676,
+          "utility_se": 17.587940470671345,
+          "cost_mean": 4398.7500000003465,
+          "depletion_round_mean": 17126.4
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 2019.5407182832841,
+          "regret_se": 11.761886080598384,
+          "utility_mean": 4723.099999999739,
+          "utility_se": 18.2725764466905,
+          "cost_mean": 4398.809999999924,
+          "depletion_round_mean": 14712.4
+        }
+      },
+      "paced": {
+        "conf_scale_0.5": {
+          "regret_mean": 448.3635607584876,
+          "regret_se": 3.7247839067570805,
+          "utility_mean": 6298.279999999921,
+          "utility_se": 10.038536247860678,
+          "cost_mean": 4398.67500000074,
+          "depletion_round_mean": 19971.3
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 1086.7508004270487,
+          "regret_se": 7.433145811540765,
+          "utility_mean": 5658.880000000007,
+          "utility_se": 16.03663025700979,
+          "cost_mean": 4398.645000000472,
+          "depletion_round_mean": 19745.1
+        }
+      }
+    },
+    "req3a": {
+      "fixed_rho": {
+        "conf_scale_0.5": {
+          "regret_mean": 1118.6470746455595,
+          "regret_se": 13.609328867744823,
+          "utility_mean": 5614.744999999608,
+          "utility_se": 18.71099736784928,
+          "cost_mean": 4398.750000000328,
+          "depletion_round_mean": 17022.3
+        }
+      },
+      "primal_dual": {
+        "conf_scale_0.5": {
+          "regret_mean": 359.6991672263903,
+          "regret_se": 6.0226668983915665,
+          "utility_mean": 6389.599999999491,
+          "utility_se": 8.898561681532032,
+          "cost_mean": 4384.575000000579,
+          "depletion_round_mean": 19964.3
+        }
+      }
+    },
+    "req3b": {
+      "fixed_rho": {
+        "conf_scale_0.5": {
+          "regret_mean": 1654.655774215611,
+          "regret_se": 132.45952973883314,
+          "utility_mean": 6868.7399999997,
+          "utility_se": 133.55503637080255,
+          "cost_mean": 4398.720000000362,
+          "depletion_round_mean": 17896.3
+        }
+      },
+      "primal_dual": {
+        "conf_scale_0.5": {
+          "regret_mean": 336.1607742153319,
+          "regret_se": 4.807629374622868,
+          "utility_mean": 8187.234999999977,
+          "utility_se": 12.638028030514166,
+          "cost_mean": 4389.375000000935,
+          "depletion_round_mean": 19982.5
+        }
+      }
+    },
+    "req3c": {
+      "fixed_rho": {
+        "conf_scale_0.5": {
+          "regret_mean": 9801.038333332961,
+          "regret_se": 267.5205364500448,
+          "utility_mean": 6072.295000000369,
+          "utility_se": 267.5205364500447,
+          "cost_mean": 4398.704999999794,
+          "depletion_round_mean": 17221.5
+        }
+      },
+      "primal_dual": {
+        "conf_scale_0.5": {
+          "regret_mean": 2543.653333335083,
+          "regret_se": 42.6252438116006,
+          "utility_mean": 13329.679999998247,
+          "utility_se": 42.625243811600605,
+          "cost_mean": 4398.675000001304,
+          "depletion_round_mean": 17352.6
+        }
+      }
+    },
+    "req4": {
+      "sw_fixed": {
+        "conf_scale_0.5": {
+          "regret_mean": 2490.9772627526518,
+          "regret_se": 19.993282459553168,
+          "utility_mean": 9961.509999999751,
+          "utility_se": 20.18956636483273,
+          "cost_mean": 4398.645000000475,
+          "depletion_round_mean": 17015.3,
+          "regret_vs": {
+            "joint_dynamic": 2619.985319441419,
+            "per_phase": 2508.184856507618,
+            "best_fixed": -1086.0548023266583
+          }
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 2906.407256007242,
+          "regret_se": 25.314362275181473,
+          "utility_mean": 9552.81499999914,
+          "utility_se": 19.631530824171747,
+          "cost_mean": 4398.690000000466,
+          "depletion_round_mean": 15736.4,
+          "regret_vs": {
+            "joint_dynamic": 3028.68031944203,
+            "per_phase": 2916.879856508229,
+            "best_fixed": -677.3598023260474
+          }
+        }
+      },
+      "sw_paced": {
+        "conf_scale_0.5": {
+          "regret_mean": 1703.742435489683,
+          "regret_se": 19.400749042456408,
+          "utility_mean": 10775.31000000054,
+          "utility_se": 24.775734903325414,
+          "cost_mean": 4398.660000000467,
+          "depletion_round_mean": 19871.8,
+          "regret_vs": {
+            "joint_dynamic": 1806.1853194406303,
+            "per_phase": 1694.3848565068292,
+            "best_fixed": -1899.854802327447
+          }
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 2275.972497574916,
+          "regret_se": 16.35709810730792,
+          "utility_mean": 10170.200000000028,
+          "utility_se": 19.63696896163249,
+          "cost_mean": 4398.630000000394,
+          "depletion_round_mean": 19165.3,
+          "regret_vs": {
+            "joint_dynamic": 2411.295319441142,
+            "per_phase": 2299.494856507341,
+            "best_fixed": -1294.7448023269353
+          }
+        }
+      },
+      "cusum_fixed": {
+        "conf_scale_0.5": {
+          "regret_mean": 1655.8070301315092,
+          "regret_se": 95.03210464529943,
+          "utility_mean": 10816.405000000486,
+          "utility_se": 104.56982080174319,
+          "cost_mean": 4361.400000000382,
+          "depletion_round_mean": 19293.6,
+          "regret_vs": {
+            "joint_dynamic": 1765.0903194406837,
+            "per_phase": 1653.2898565068826,
+            "best_fixed": -1940.9498023273936
+          }
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 2788.6309204237277,
+          "regret_se": 119.50341597247528,
+          "utility_mean": 9676.629999999304,
+          "utility_se": 126.2889130525778,
+          "cost_mean": 4398.780000000227,
+          "depletion_round_mean": 16311.5,
+          "regret_vs": {
+            "joint_dynamic": 2904.8653194418657,
+            "per_phase": 2793.0648565080646,
+            "best_fixed": -801.1748023262116
+          }
+        }
+      },
+      "cusum_paced": {
+        "conf_scale_0.5": {
+          "regret_mean": 1475.902116036396,
+          "regret_se": 46.08847146078502,
+          "utility_mean": 10982.990000000113,
+          "utility_se": 47.9968878157886,
+          "cost_mean": 4398.615000000242,
+          "depletion_round_mean": 19965.9,
+          "regret_vs": {
+            "joint_dynamic": 1598.5053194410575,
+            "per_phase": 1486.7048565072564,
+            "best_fixed": -2107.53480232702
+          }
+        },
+        "conf_scale_2.0": {
+          "regret_mean": 1920.9615241756808,
+          "regret_se": 83.27067773764944,
+          "utility_mean": 10535.869999999913,
+          "utility_se": 88.65365480339563,
+          "cost_mean": 4398.7950000001465,
+          "depletion_round_mean": 19522.0,
+          "regret_vs": {
+            "joint_dynamic": 2045.6253194412566,
+            "per_phase": 1933.8248565074555,
+            "best_fixed": -1660.4148023268208
+          }
+        }
+      },
+      "fixed_rho": {
+        "conf_scale_0.5": {
+          "regret_mean": 3252.401417776827,
+          "regret_se": 206.04745978630172,
+          "utility_mean": 9222.50499999998,
+          "utility_se": 198.38923665989424,
+          "cost_mean": 3362.1900000003952,
+          "depletion_round_mean": 20000.0,
+          "regret_vs": {
+            "joint_dynamic": 3358.990319441191,
+            "per_phase": 3247.18985650739,
+            "best_fixed": -347.0498023268865
+          }
+        }
+      },
+      "sw_paced_full": {
+        "conf_scale_0.5": {
+          "regret_mean": 395.76576301926195,
+          "regret_se": 6.20215688370508,
+          "utility_mean": 12064.210000000607,
+          "utility_se": 10.158264615567948,
+          "cost_mean": 4398.615000000302,
+          "depletion_round_mean": 19973.8,
+          "regret_vs": {
+            "joint_dynamic": 517.2853194405634,
+            "per_phase": 405.4848565067623,
+            "best_fixed": -3188.754802327514
+          }
+        }
+      },
+      "cusum_paced_full": {
+        "conf_scale_0.5": {
+          "regret_mean": 141.66880544707345,
+          "regret_se": 19.124847805140817,
+          "utility_mean": 12309.765000000461,
+          "utility_se": 13.28226458477317,
+          "cost_mean": 4398.630000000268,
+          "depletion_round_mean": 19972.0,
+          "regret_vs": {
+            "joint_dynamic": 271.7303194407086,
+            "per_phase": 159.92985650690753,
+            "best_fixed": -3434.3098023273687
+          }
+        }
+      },
+      "primal_dual": {
+        "conf_scale_0.5": {
+          "regret_mean": 4504.90837557881,
+          "regret_se": 19.344399381828055,
+          "utility_mean": 7972.740000000253,
+          "utility_se": 9.05193570458857,
+          "cost_mean": 3515.9700000007033,
+          "depletion_round_mean": 20000.0,
+          "regret_vs": {
+            "joint_dynamic": 4608.755319440917,
+            "per_phase": 4496.954856507116,
+            "best_fixed": 902.7151976728401
+          }
+        }
+      }
+    }
+  },
+  "elapsed_sec": 1013.8429352000094
+}

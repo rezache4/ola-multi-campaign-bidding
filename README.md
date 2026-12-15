@@ -66,6 +66,12 @@ To avoid enumerating all superarms in full-feedback adversarial settings, `Prima
 - **Horizon Scaling ($T \in \{5\text{k}, 10\text{k}, 20\text{k}, 40\text{k}\}$, 8 trials)**: Fitted log-log slopes $\hat{\beta}$ confirm $\tilde{O}(\sqrt{T})$ scaling: **Req 1 $\hat{\beta}=0.56$**, **Req 2 $\hat{\beta}=0.57$**, **Req 3 Primal-Dual $\hat{\beta}=0.52$**, with $t_{\text{dep}}/T \to 1$.
 - **CUSUM Diagnostics (Req 4)**: $100\%$ shift-detection rate across all 30 phase transitions, **$15.3$ rounds** mean detection delay, and $2.8$ Phase-0 false alarms per trial across 25 base arms.
 
+### Robustness Checks (`experiments/run_robustness.py`, seeds not used above)
+
+- **Confidence radius**: the textbook UCB1 radius $\sqrt{2 \ln t / N}$ costs $1.3$ to $2.4\times$ more regret than the calibrated $\sqrt{0.5 \ln t / N}$ (Req 1: $552$ vs $287$; Req 2 with adaptive $\rho_t$: $1087$ vs $448$), because a lower $c^{\text{LCB}}$ makes the LP overspend. The conclusions hold under both radii: budget-aware beats budget-blind, adaptive $\rho_t$ beats fixed $\rho$, and paced CUSUM beats paced SW.
+- **Requirement 4 with equal feedback**: given the same full feedback as primal-dual, paced SW and CUSUM reach regret $396 \pm 6$ and $142 \pm 19$ against the per-phase optimum, versus $4505 \pm 19$ for primal-dual. Primal-dual loses because it does not forget, not because of its feedback.
+- **Replication**: the headline regrets of Requirements 1 to 3 change by less than $6\%$ on the fresh seeds.
+
 ---
 
 ## Repository Structure
@@ -89,12 +95,13 @@ ola_project/
 │   ├── run_req2.py
 │   ├── run_req3.py
 │   ├── run_req4.py
-│   └── run_scaling.py
+│   ├── run_scaling.py
+│   └── run_robustness.py               # Radius, equal-feedback & fresh-seed checks
 ├── tests/
 │   ├── test_req1_req2.py
 │   └── test_req3_req4.py
 └── results/
-    ├── req1_summary.json ... req4_summary.json, scaling_summary.json
+    ├── req1_summary.json ... req4_summary.json, scaling_summary.json, robustness_summary.json
     └── figures/                        # All generated publication plots
 ```
 
@@ -114,4 +121,5 @@ python experiments/run_req2.py
 python experiments/run_req3.py
 python experiments/run_req4.py
 python experiments/run_scaling.py
+python experiments/run_robustness.py   # parallel, ~17 min on 8 cores
 ```
